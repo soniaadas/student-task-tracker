@@ -76,6 +76,8 @@ HTML = """
         </ul>
 
         <p>Total Tasks: {{ tasks|length }}</p>
+<p>Completed: {{ tasks|selectattr('done')|list|length }}</p>
+<p>Pending: {{ tasks|rejectattr('done')|list|length }}</p>
     </div>
 </body>
 </html>
